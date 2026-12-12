@@ -5,242 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ANMOL SHORTMIST - Computer & Typing Services Center</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #eef3f8;
-      color: #333;
-      line-height: 1.6;
-    }
-    /* Top Navbar */
-    .navbar {
-      background-color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      padding: 15px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-      align-items: center;
-    }
-    .navbar a {
-      text-decoration: none;
-      color: #1e293b;
-      font-weight: 600;
-      font-size: 14px;
-      transition: color 0.2s;
-    }
-    .navbar a:hover, .navbar a.brand {
-      color: #0b4f8a;
-    }
-    .navbar a.brand {
-      font-weight: 800;
-      font-size: 16px;
-      margin-right: 10px;
-    }
-
-    /* Main Container */
-    .main-wrapper {
-      max-width: 960px;
-      margin: 25px auto;
-      padding: 0 15px;
-    }
-
-    /* Hero Card */
-    .hero-card {
-      background: #ffffff;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      margin-bottom: 25px;
-    }
-    .hero-banner {
-      background: linear-gradient(135deg, #062f56 0%, #1565c0 100%);
-      color: #ffffff;
-      text-align: center;
-      padding: 55px 20px;
-    }
-    .hero-banner h1 {
-      font-size: 42px;
-      letter-spacing: 2px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-    .hero-banner h2 {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-      color: #e2e8f0;
-    }
-    .hero-banner p {
-      font-size: 15px;
-      color: #cbd5e1;
-    }
-    .hero-photo {
-      display: block;
-      width: min(100%, 760px);
-      height: 230px;
-      object-fit: cover;
-      margin: 20px auto 0;
-      border-radius: 12px;
-      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
-    }
-    @media (max-width: 600px) {
-      .hero-banner { padding: 30px 15px; }
-      .hero-photo { height: 180px; }
-    }
-    .hero-info {
-      padding: 25px 30px;
-    }
-    .hero-info h3 {
-      color: #0b4f8a;
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-    .hero-info p {
-      color: #475569;
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-
-    /* Section Card */
-    .section-card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 28px 30px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      margin-bottom: 25px;
-    }
-    .section-title {
-      color: #0b4f8a;
-      font-size: 22px;
-      margin-bottom: 20px;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
-    }
-
-    /* Services Photo Grid */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .service-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f8fafc;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .service-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    }
-    .service-item img {
-      width: 100%;
-      height: 165px;
-      object-fit: cover;
-      display: block;
-      background-color: #dbeafe;
-    }
-    .service-item .caption {
-      padding: 14px;
-      text-align: center;
-    }
-    .service-item .caption h4 {
-      color: #0f172a;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-    .service-item .caption p {
-      color: #64748b;
-      font-size: 13px;
-    }
-
-    /* YouTube Section */
-    .youtube-banner {
-      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-      border: 1px solid #fecdd3;
-      border-radius: 12px;
-      padding: 25px;
-      text-align: center;
-      margin-bottom: 25px;
-    }
-    .youtube-banner h3 {
-      color: #be123c;
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-    .youtube-banner p {
-      color: #4c0519;
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-    .yt-btn {
-      display: inline-block;
-      background-color: #e11d48;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 12px 28px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 15px;
-      transition: background 0.2s;
-    }
-    .yt-btn:hover {
-      background-color: #be123c;
-    }
-
-    /* Contact Form (No Phone Number) */
-    .form-group {
-      margin-bottom: 15px;
-    }
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #334155;
-      font-size: 14px;
-    }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    .submit-btn {
-      background-color: #0b4f8a;
-      color: #ffffff;
-      border: none;
-      padding: 13px 25px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-      transition: background 0.2s;
-    }
-    .submit-btn:hover {
-      background-color: #062f56;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #64748b;
-      font-size: 13px;
-    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,'Noto Sans Devanagari',sans-serif;background:#fff;color:#222}
+    .navbar{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:14px;background:#f3f4f6}
+    .navbar a{color:#174b78;text-decoration:none;font-size:14px;font-weight:600}
+    .main-wrapper{max-width:1000px;margin:22px auto;padding:0 14px}
+    .hero-card,.section-card{margin-bottom:22px}
+    .hero-banner{text-align:center;padding:24px 12px;background:#f3f7fb}
+    .hero-banner h1{margin:0;color:#174b78;font-size:34px}
+    .hero-banner h2{margin:4px 0;font-size:20px}
+    .hero-banner p{margin:5px 0}
+    .hero-photo{display:block;width:min(100%,650px);height:210px;object-fit:cover;margin:16px auto 0}
+    .hero-info{text-align:center;padding:12px}
+    .hero-info h3{margin:5px;color:#174b78}
+    .hero-info p{margin:5px}
+    .section-title{text-align:center;color:#174b78;font-size:22px;margin:10px 0 16px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .service-item{border:1px solid #ddd;background:#fff}
+    .service-item img{display:block;width:100%;height:155px;object-fit:cover}
+    .caption{text-align:center;padding:10px}
+    .caption h4{margin:3px 0;font-size:16px}
+    .caption p{margin:3px 0;color:#555;font-size:13px}
+    footer{text-align:center;padding:18px;color:#666;font-size:13px}
+    @media(max-width:600px){.navbar{gap:10px}.navbar a{font-size:12px}.hero-photo{height:160px}}
   </style>
 </head>
 <body>
@@ -348,44 +135,6 @@
 
       </div>
     </div>
-
-    <!-- YouTube Channel Section -->
-    <div class="youtube-banner">
-      <h3>हमारे YouTube चैनल से जुड़ें</h3>
-      <p>कंप्यूटर, टाइपिंग और डिजिटल सेवाओं से जुड़े नए वीडियो देखने के लिए चैनल सब्सक्राइब करें।</p>
-      <a href="https://www.youtube.com" target="_blank" class="yt-btn">▶ YouTube चैनल देखें</a>
-    </div>
-
-    <!-- Contact Form Section (No Phone Number) -->
-    <div class="section-card" id="contact">
-      <h3 class="section-title">काम के लिए संदेश भेजें</h3>
-      <form onsubmit="alert('धन्यवाद! आपका संदेश प्राप्त हो गया है।'); return false;">
-        <div class="form-group">
-          <label>आपका नाम</label>
-          <input type="text" placeholder="अपना पूरा नाम लिखें" required>
-        </div>
-        <div class="form-group">
-          <label>सेवा चुनें</label>
-          <select required>
-            <option value="">-- काम का प्रकार चुनें --</option>
-            <option value="typing">Hindi / English Typing</option>
-            <option value="pdf">PDF &amp; Word Work</option>
-            <option value="excel">Excel Data Entry</option>
-            <option value="tally">Tally Accounting &amp; GST</option>
-            <option value="online">Online Forms &amp; Poster Design</option>
-            <option value="resume">Resume / CV Making</option>
-            <option value="maps">Google Maps Business Listing</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>काम का विवरण</label>
-          <textarea rows="4" placeholder="आपको क्या काम करवाना है, यहाँ लिखें..." required></textarea>
-        </div>
-        <button type="submit" class="submit-btn">संदेश भेजें</button>
-      </form>
-    </div>
-
-  </div>
 
   <footer>
     &copy; 2026 ANMOL SHORTMIST - Computer &amp; Typing Services Center
