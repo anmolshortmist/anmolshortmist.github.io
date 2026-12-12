@@ -1,6 +1,378 @@
-<!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ANMOL SHORTMIST | ANMOL SHORTMIST</title><meta name="description" content="टाइपिंग और कंप्यूटर से जुड़ी सेवाएँ एक ही जगह।">
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#f3f7fc;color:#203047;line-height:1.6}header{background:linear-gradient(120deg,#123d70,#2585c7);color:white;text-align:center;padding:30px 12px}header h1{margin:0;font-size:clamp(28px,5vw,42px)}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;background:white;padding:14px;box-shadow:0 3px 12px #0001}nav a{color:#123d70;text-decoration:none;font-weight:bold;padding:8px 10px;border-radius:8px}nav a:hover{background:#eaf4ff}main{width:min(960px,92%);margin:28px auto}.hero{background:white;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px #123d7015}.hero img{display:block;width:100%;height:auto}.copy{padding:24px}h2{color:#123d70;margin-top:0}footer{text-align:center;background:#123d70;color:white;padding:20px;margin-top:34px}.photo-gallery{background:#fff;padding:22px;margin-top:22px;border-radius:18px;box-shadow:0 6px 22px #123d7015}.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.photo-grid img{width:100%;display:block;border-radius:12px;border:1px solid #e1eaf4}.photo-gallery h2{color:#123d70;margin:0 0 16px}</style></head>
-<body><header><h1>ANMOL SHORTMIST</h1><div>Computer &amp; Typing Services Center</div></header><nav><a href="index.html">ANMOL SHORTMIST</a><a href="english-typing.html">English Typing</a><a href="hindi-typing.html">Hindi Typing</a><a href="pdf-to-word.html">PDF to Word</a><a href="excel-data-entry.html">Excel Data Entry</a><a href="tally-accounting.html">Tally Accounting</a><a href="online-services.html">Online Services</a></nav>
-<main><section class="hero"><svg role="img" aria-label="ANMOL SHORTMIST Computer and Typing Services" viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;background:linear-gradient(120deg,#123d70,#2585c7)"><circle cx="1030" cy="55" r="170" fill="#fff" opacity=".12"/><circle cx="110" cy="340" r="150" fill="#fff" opacity=".10"/><rect x="55" y="35" width="1090" height="290" rx="28" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/><text x="600" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="105" font-weight="bold" fill="#fff">ANMOL</text><text x="600" y="235" text-anchor="middle" font-family="Arial,sans-serif" font-size="48" font-weight="bold" fill="#fff">SHORTMIST</text><text x="600" y="285" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#fff">Computer &amp; Typing Services Center</text></svg><div class="copy"><h2>आपका काम, हमारी जिम्मेदारी!</h2><p>टाइपिंग और कंप्यूटर से जुड़ी सेवाएँ एक ही जगह।</p><p>काम शुरू करने से पहले काम की जानकारी और शुल्क तय कर लें।</p></div></section><section class="photo-gallery"><h2>हमारी सेवाओं की फोटो</h2><div class="photo-grid"><img src="images/typing.svg" alt="Typing services"><img src="images/documents.svg" alt="PDF and Word"><img src="images/computer.svg" alt="Computer work"><img src="images/excel.svg" alt="Excel data entry"><img src="images/online.svg" alt="Online services"></div></section></main><footer>© ANMOL SHORTMIST</footer></body></html>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANMOL SHORTMIST - Computer & Typing Services Center</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eef3f8;
+      color: #333;
+      line-height: 1.6;
+    }
+    /* Top Navbar */
+    .navbar {
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      align-items: center;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .navbar a:hover, .navbar a.brand {
+      color: #0b4f8a;
+    }
+    .navbar a.brand {
+      font-weight: 800;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      max-width: 960px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      margin-bottom: 25px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #062f56 0%, #1565c0 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 55px 20px;
+    }
+    .hero-banner h1 {
+      font-size: 42px;
+      letter-spacing: 2px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .hero-banner h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      color: #e2e8f0;
+    }
+    .hero-banner p {
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .hero-info {
+      padding: 25px 30px;
+    }
+    .hero-info h3 {
+      color: #0b4f8a;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .hero-info p {
+      color: #475569;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      margin-bottom: 25px;
+    }
+    .section-title {
+      color: #0b4f8a;
+      font-size: 22px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    /* Services Photo Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .service-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+    .service-item img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      background-color: #dbeafe;
+    }
+    .service-item .caption {
+      padding: 14px;
+      text-align: center;
+    }
+    .service-item .caption h4 {
+      color: #0f172a;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .service-item .caption p {
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    /* YouTube Section */
+    .youtube-banner {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .youtube-banner h3 {
+      color: #be123c;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .youtube-banner p {
+      color: #4c0519;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .yt-btn {
+      display: inline-block;
+      background-color: #e11d48;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: background 0.2s;
+    }
+    .yt-btn:hover {
+      background-color: #be123c;
+    }
+
+    /* Contact Form (No Phone Number) */
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+      font-size: 14px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .submit-btn {
+      background-color: #0b4f8a;
+      color: #ffffff;
+      border: none;
+      padding: 13px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover {
+      background-color: #062f56;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Menu -->
+  <nav class="navbar">
+    <a href="#" class="brand">ANMOL SHORTMIST</a>
+    <a href="#services">English Typing</a>
+    <a href="#services">Hindi Typing</a>
+    <a href="#services">PDF to Word</a>
+    <a href="#services">Excel Data Entry</a>
+    <a href="#services">Tally Accounting</a>
+    <a href="#services">Online Services</a>
+    <a href="#contact">संपर्क करें</a>
+  </nav>
+
+  <div class="main-wrapper">
+
+    <!-- Hero Banner Section -->
+    <div class="hero-card">
+      <div class="hero-banner">
+        <h1>ANMOL</h1>
+        <h2>SHORTMIST</h2>
+        <p>Computer &amp; Typing Services Center</p>
+      </div>
+      <div class="hero-info">
+        <h3>आपका काम, हमारी जिम्मेदारी!</h3>
+        <p>टाइपिंग और कंप्यूटर से जुड़ी सेवाएँ एक ही जगह।</p>
+        <p>काम शुरू करने से पहले काम की जानकारी और शुल्क तय कर लें।</p>
+      </div>
+    </div>
+
+    <!-- Services Photo Gallery Section -->
+    <div class="section-card" id="services">
+      <h3 class="section-title">हमारी सेवाओं की फोटो</h3>
+      <div class="gallery-grid">
+
+        <div class="service-item">
+          <img src="typing.png" alt="Typing Services">
+          <div class="caption">
+            <h4>Typing Services</h4>
+            <p>हिंदी और अंग्रेजी तेज़ और सटीक टाइपिंग</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <img src="pdf-word.png" alt="PDF and Word Work">
+          <div class="caption">
+            <h4>PDF &amp; Word Work</h4>
+            <p>PDF कन्वर्ज़न, एडिटिंग और फॉर्मेटिंग</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <img src="computer-work.png" alt="Computer & Online Work">
+          <div class="caption">
+            <h4>Computer &amp; Online Work</h4>
+            <p>सभी प्रकार के डिजिटल और इंटरनेट कार्य</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <img src="excel.png" alt="Excel Data Entry">
+          <div class="caption">
+            <h4>Excel Data Entry</h4>
+            <p>स्प्रेडशीट, डेटा मैनेजमेंट और रिपोर्ट्स</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <img src="online-form.png" alt="Online Forms & Poster Design">
+          <div class="caption">
+            <h4>Online Forms &amp; Poster Design</h4>
+            <p>ऑनलाइन आवेदन फॉर्म और सोशल मीडिया पोस्टर</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <img src="tally.png" alt="Tally Accounting & GST">
+          <div class="caption">
+            <h4>Tally Accounting &amp; GST</h4>
+            <p>बहीखाता, वाउचर एंट्री और GST बिलिंग</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <img src="resume.png" alt="Resume & CV Making">
+          <div class="caption">
+            <h4>Resume &amp; CV Making</h4>
+            <p>नौकरी के लिए आकर्षक बायोडाटा और CV</p>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <img src="maps.png" alt="Google Maps Business Listing">
+          <div class="caption">
+            <h4>Google Maps Business Listing</h4>
+            <p>आपकी दुकान या ऑफिस को Google Maps पर जोड़ें</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- YouTube Channel Section -->
+    <div class="youtube-banner">
+      <h3>हमारे YouTube चैनल से जुड़ें</h3>
+      <p>कंप्यूटर, टाइपिंग और डिजिटल सेवाओं से जुड़े नए वीडियो देखने के लिए चैनल सब्सक्राइब करें।</p>
+      <a href="https://www.youtube.com" target="_blank" class="yt-btn">▶ YouTube चैनल देखें</a>
+    </div>
+
+    <!-- Contact Form Section (No Phone Number) -->
+    <div class="section-card" id="contact">
+      <h3 class="section-title">काम के लिए संदेश भेजें</h3>
+      <form onsubmit="alert('धन्यवाद! आपका संदेश प्राप्त हो गया है।'); return false;">
+        <div class="form-group">
+          <label>आपका नाम</label>
+          <input type="text" placeholder="अपना पूरा नाम लिखें" required>
+        </div>
+        <div class="form-group">
+          <label>सेवा चुनें</label>
+          <select required>
+            <option value="">-- काम का प्रकार चुनें --</option>
+            <option value="typing">Hindi / English Typing</option>
+            <option value="pdf">PDF &amp; Word Work</option>
+            <option value="excel">Excel Data Entry</option>
+            <option value="tally">Tally Accounting &amp; GST</option>
+            <option value="online">Online Forms &amp; Poster Design</option>
+            <option value="resume">Resume / CV Making</option>
+            <option value="maps">Google Maps Business Listing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>काम का विवरण</label>
+          <textarea rows="4" placeholder="आपको क्या काम करवाना है, यहाँ लिखें..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">संदेश भेजें</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 ANMOL SHORTMIST - Computer &amp; Typing Services Center
+  </footer>
+
+</body>
+</html>
