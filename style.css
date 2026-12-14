@@ -60,3 +60,17 @@
 .sample-grid img{height:205px}
 @media(max-width:850px){.hero{padding:46px 28px 52px;margin-top:14px}.hero:after{right:12%}.hero-photo img{height:350px}}
 @media(max-width:600px){.hero{padding:34px 20px 42px;border-radius:20px}.hero h1{font-size:2.55rem}.hero-photo img{height:260px;border-radius:18px}.hero-stamp{right:-9px;top:-15px;width:70px;height:70px}.floating-note{left:-8px;bottom:0}.sample-grid img{height:190px}}
+
+
+/* Service cards with photos; no phone number displayed */
+.service-card{padding:0 0 20px;overflow:hidden;border-radius:17px;transition:transform .2s ease,box-shadow .2s ease}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(26,49,89,.12)}
+.service-photo{display:block;width:100%;height:148px;object-fit:cover}
+.service-card .service-icon{margin:16px 18px 0}
+.service-card h3,.service-card p,.service-more{margin-left:18px;margin-right:18px}
+.service-card h3{margin-top:12px}
+.service-card p{margin-bottom:14px}
+.service-more{display:inline-block;color:#df7d20;font-weight:800;text-decoration:none;font-size:.9rem}
+.service-more:hover{text-decoration:underline}
+@media(max-width:850px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.service-grid{grid-template-columns:1fr}.service-photo{height:180px}}
