@@ -29,3 +29,10 @@
 .floating-note{z-index:2}
 @media(max-width:850px){.hero{padding-top:48px;padding-bottom:55px}.hero-photo img{height:340px}}
 @media(max-width:600px){.hero{padding-top:35px;padding-bottom:40px}.hero-points{gap:7px}.hero-points span{font-size:.8rem;padding:7px 10px}.hero-photo img{height:255px}}
+
+/* Fix hero heading wrapping on desktop */
+@media(min-width:851px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:42px}
+  .hero h1{font-size:clamp(2.7rem,3.7vw,3.65rem);line-height:1.16;letter-spacing:-.035em}
+  .hero-copy{min-width:0}
+}
