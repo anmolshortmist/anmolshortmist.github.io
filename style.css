@@ -79,3 +79,13 @@
 /* Clearly display service prices on each card */
 .service-card p.service-price{display:inline-block;margin:12px 18px 4px;padding:7px 13px;border-radius:20px;background:#fff1df;color:#b85e0b;font-size:1.05rem;font-weight:900;line-height:1.3;}
 .service-card p.service-price::before{content:"कीमत: ";font-size:.86rem;font-weight:700;color:#7a5a3b;}
+
+/* HD photos for the process and why-us sections */
+.step-card{padding:0 0 24px}
+.step-photo{display:block;width:100%;height:165px;object-fit:cover}
+.step-card .step-no{top:176px}
+.step-card .step-symbol,.step-card h3,.step-card p{margin-left:22px;margin-right:22px}
+.step-card .step-symbol{margin-top:18px}
+.why-inner{grid-template-columns:.9fr 1.1fr}
+.why-photo{display:block;width:100%;height:300px;object-fit:cover;border-radius:18px;border:5px solid #ffffff20;box-shadow:0 16px 35px #081a3b55}
+@media(max-width:850px){.why-inner{grid-template-columns:1fr}.why-photo{height:250px}}
