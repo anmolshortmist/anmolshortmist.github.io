@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANMOL AI Teacher - Class 1 English</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7ff;color:#172554;font-family:system-ui,"Noto Sans Devanagari",Arial,sans-serif}
+header{background:linear-gradient(120deg,#153477,#2563eb,#0891b2);color:#fff;padding:22px max(16px,calc((100% - 1000px)/2))}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;background:#fff;color:#2563eb;border-radius:15px;display:grid;place-items:center;font-size:25px;font-weight:900}
+h1{margin:0;font-size:24px}.sub{font-size:13px;color:#dbeafe}
+main{max-width:1000px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:250px 1fr;gap:16px}
+.card{background:white;border:1px solid #dce7f7;border-radius:18px;padding:17px;box-shadow:0 8px 25px #163b7510}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 9px}
+.side button,.action,.choice{cursor:pointer;border:1px solid #d9e5f6;background:#fff;color:#1e40af;border-radius:12px;padding:10px 12px;font-weight:650}
+.side button{width:100%;text-align:left;margin:4px 0}.side button:hover,.choice:hover{background:#eff6ff}
+.main{min-height:650px;display:flex;flex-direction:column;gap:15px}
+.welcome{background:linear-gradient(120deg,#eff6ff,#ecfeff);border:1px solid #d7e9ff;border-radius:15px;padding:15px;display:flex;gap:13px;align-items:center}
+.robot{font-size:42px}.welcome p{margin:5px 0 0;font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{border:1px solid #d7e3f5;background:white;border-radius:20px;padding:8px 14px;color:#1e40af;cursor:pointer}.tabs button.active{background:#1d4ed8;color:white}
+.lesson{border:1px solid #e1eaf6;border-radius:15px;padding:15px}.bigletter{font-size:54px;font-weight:850;color:#2563eb;text-align:center;margin:8px}
+.word{font-size:27px;font-weight:800;text-align:center;color:#0f766e}.hint{text-align:center;color:#64748b;font-size:13px}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.action.primary{background:#1d4ed8;color:white;border-color:#1d4ed8}.action.teal{background:#0f766e;color:white;border-color:#0f766e}
+.chatlog{height:160px;overflow:auto;background:#f8fbff;border:1px solid #e3ebf7;border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.bubble{padding:9px 12px;border-radius:12px;max-width:90%;font-size:14px;line-height:1.45;white-space:pre-wrap}.bot{background:#eaf2ff;align-self:flex-start}.kid{background:#dcfce7;align-self:flex-end}
+.inputrow{display:flex;gap:8px;margin-top:9px}.inputrow input{min-width:0;flex:1;padding:12px;border:1px solid #d5e0ef;border-radius:11px;font-size:15px}
+.quizq{font-size:18px;font-weight:750;margin:10px 0}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.choice{font-size:16px}.feedback{min-height:26px;margin-top:10px;font-weight:700}
+.progress{height:8px;background:#e5edf8;border-radius:10px;overflow:hidden}.progress div{height:100%;background:#16a34a;width:0%;transition:.2s}
+.small{font-size:12px;color:#64748b;line-height:1.5}.hide{display:none}footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+@media(max-width:720px){main{grid-template-columns:1fr}.side{order:2}.main{min-height:0}.choices{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">A</div><div><h1>ANMOL AI TEACHER</h1><div class="sub">कक्षा 1 • English • बोलकर और लिखकर सीखें</div></div></div></header>
+<main>
+<aside class="card side">
+<h2>📘 आज की पढ़ाई</h2>
+<button onclick="showTab('lesson')">🔤 Alphabet A–E</button>
+<button onclick="showTab('words')">🍎 छोटे English Words</button>
+<button onclick="showTab('chat')">💬 AI से पूछें</button>
+<button onclick="showTab('quiz')">📝 छोटा टेस्ट</button>
+<div style="margin-top:15px"><h3>सीखने की प्रगति</h3><div class="progress"><div id="bar"></div></div><p class="small" id="scoreText">अभी 0 सवाल सही</p></div>
+<div class="small" style="background:#f1f6ff;padding:10px;border-radius:10px;margin-top:14px"><b>अभिभावक/शिक्षक:</b><br>बच्चे को अक्षर बोलने दें, फिर आवाज सुनाएँ। प्यार से अभ्यास कराएँ।</div>
+</aside>
+<section class="card main">
+<div class="welcome"><div class="robot">🤖</div><div><b>नमस्ते बच्चे! मैं ANMOL AI Teacher हूँ।</b><p>आज हम English के अक्षर, आसान शब्द और छोटे सवाल सीखेंगे। नीचे सुनें, बोलें और लिखें।</p></div></div>
+<div class="tabs"><button id="tab-lesson" class="active" onclick="showTab('lesson')">पढ़ाई</button><button id="tab-words" onclick="showTab('words')">शब्द</button><button id="tab-chat" onclick="showTab('chat')">बातचीत</button><button id="tab-quiz" onclick="showTab('quiz')">टेस्ट</button></div>
+<div id="lesson" class="lesson">
+<h2>🔤 Alphabet सीखें</h2><div class="hint">अक्षर पर ध्यान दें और उसकी आवाज सुनें।</div>
+<div class="bigletter" id="letter">A a</div><div class="word" id="letterWord">A for Apple 🍎</div><div class="hint" id="letterHindi">Apple = सेब</div>
+<div class="actions"><button class="action primary" onclick="speakLesson()">🔊 सुनें</button><button class="action" onclick="nextLetter()">अगला अक्षर ➜</button></div>
+</div>
+<div id="words" class="lesson hide"><h2>🍎 आसान English Words</h2><div class="word" id="vocabWord">CAT 🐱</div><div class="hint" id="vocabMeaning">Cat = बिल्ली</div><div class="actions"><button class="action primary" onclick="speakVocab()">🔊 शब्द सुनें</button><button class="action" onclick="nextWord()">अगला शब्द ➜</button></div><p class="small" style="text-align:center">शब्द को देखकर कॉपी में लिखने का अभ्यास करें।</p></div>
+<div id="chat" class="lesson hide"><h2>💬 ANMOL AI से बात करें</h2><div class="chatlog" id="chatlog"><div class="bubble bot">Hello! 👋 What is your name? (तुम्हारा नाम क्या है?)</div></div><div class="inputrow"><input id="chatInput" placeholder="Type your answer..."><button class="action primary" onclick="sendChat()">भेजें</button><button class="action" onclick="listenInput()">🎙️</button></div><p class="small">माइक आपके ब्राउज़र की Speech Recognition सुविधा उपलब्ध होने पर काम करेगा।</p></div>
+<div id="quiz" class="lesson hide"><h2>📝 छोटा English Test</h2><div class="hint" id="qCount">सवाल 1 / 5</div><div class="quizq" id="question">A for ____?</div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><div class="actions"><button class="action primary" id="nextQ" onclick="nextQuestion()" disabled>अगला सवाल ➜</button><button class="action teal" onclick="restartQuiz()">फिर से टेस्ट</button></div></div>
+<div class="small">यह सीखने का डेमो है। आवाज़ आपके डिवाइस/ब्राउज़र की Speech सुविधा से चलती है।</div>
+</section>
+</main><footer>ANMOL AI • सीखो, बोलो और आगे बढ़ो 🌟</footer>
+<script>
+const letters=[['A a','A for Apple','Apple = सेब'],['B b','B for Ball','Ball = गेंद'],['C c','C for Cat','Cat = बिल्ली'],['D d','D for Dog','Dog = कुत्ता'],['E e','E for Elephant','Elephant = हाथी']];
+let li=0,wi=0,correct=0,qIndex=0,answered=false;
+const vocab=[['CAT','Cat = बिल्ली'],['BAT','Bat = बल्ला'],['SUN','Sun = सूरज'],['PEN','Pen = कलम'],['CUP','Cup = प्याला']];
+const questions=[{q:'A for ____?',opts:['Apple','Ball','Cat','Dog'],a:'Apple',why:'A for Apple 🍎 — A से Apple।'},{q:'B for ____?',opts:['Dog','Ball','Sun','Pen'],a:'Ball',why:'B for Ball ⚽ — B से Ball।'},{q:'Which word means बिल्ली?',opts:['Dog','Cat','Cup','Pen'],a:'Cat',why:'Cat का मतलब बिल्ली होता है।'},{q:'C के बाद कौन-सा अक्षर आता है?',opts:['A','B','D','E'],a:'D',why:'A, B, C, D — C के बाद D आता है।'},{q:'Sun का मतलब क्या है?',opts:['चाँद','सूरज','पानी','किताब'],a:'सूरज',why:'Sun का मतलब सूरज होता है।'}];
+function speak(t){if(!('speechSynthesis'in window)){alert('इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है।');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=/[\u0900-\u097F]/.test(t)?'hi-IN':'en-IN';u.rate=.82;speechSynthesis.speak(u);}
+function speakLesson(){speak(letters[li][1]+'. '+letters[li][2]);}
+function nextLetter(){li=(li+1)%letters.length;document.getElementById('letter').textContent=letters[li][0];document.getElementById('letterWord').textContent=letters[li][1];document.getElementById('letterHindi').textContent=letters[li][2];}
+function speakVocab(){speak(vocab[wi][0]+'. '+vocab[wi][1]);}
+function nextWord(){wi=(wi+1)%vocab.length;document.getElementById('vocabWord').textContent=vocab[wi][0];document.getElementById('vocabMeaning').textContent=vocab[wi][1];}
+function showTab(id){['lesson','words','chat','quiz'].forEach(x=>{document.getElementById(x).classList.toggle('hide',x!==id);let b=document.getElementById('tab-'+x);if(b)b.classList.toggle('active',x===id);});if(id==='quiz'&&!document.getElementById('choices').children.length)renderQuestion();}
+function sendChat(){let inp=document.getElementById('chatInput'),t=inp.value.trim();if(!t)return;addBubble(t,'kid');inp.value='';let low=t.toLowerCase();let reply;if(/my name|name is|मेरा नाम/.test(low))reply='Nice to meet you! 😊 अब बोलो: A for Apple. (A for Apple बोलकर सुनाओ।)';else if(/apple|एप्पल/.test(low))reply='Very good! ⭐ Apple means सेब। अब B for Ball सीखें।';else if(/hello|hi|नमस्ते/.test(low))reply='Hello, dear student! 😊 How are you? (तुम कैसे हो?)';else if(/help|मदद|समझ/.test(low))reply='कोई बात नहीं। धीरे-धीरे सीखेंगे। A for Apple, B for Ball, C for Cat. मेरे साथ बोलो!';else reply='Good try! 👏 चलो एक बार फिर अभ्यास करें। Say: I am a student. (मैं एक विद्यार्थी हूँ।)';setTimeout(()=>addBubble(reply,'bot'),250);}
+function addBubble(t,c){let d=document.createElement('div');d.className='bubble '+c;d.textContent=t;let log=document.getElementById('chatlog');log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function listenInput(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('आपके ब्राउज़र में voice typing उपलब्ध नहीं है। Chrome में माइक्रोफोन अनुमति जाँचें।');return;}let r=new SR();r.lang='en-IN';r.onresult=e=>{document.getElementById('chatInput').value=e.results[0][0].transcript;};r.start();}
+function renderQuestion(){answered=false;let q=questions[qIndex];document.getElementById('qCount').textContent='सवाल '+(qIndex+1)+' / '+questions.length;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('nextQ').disabled=true;let c=document.getElementById('choices');c.innerHTML='';q.opts.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o;b.onclick=()=>checkAnswer(o);c.appendChild(b);});}
+function checkAnswer(o){if(answered)return;answered=true;let q=questions[qIndex],ok=o===q.a;let f=document.getElementById('feedback');f.textContent=(ok?'🎉 शाबाश! सही जवाब। ':'🙂 अच्छी कोशिश! सही जवाब: '+q.a+'. ')+q.why;f.style.color=ok?'#15803d':'#b45309';if(ok)correct++;document.getElementById('bar').style.width=(correct/questions.length*100)+'%';document.getElementById('scoreText').textContent='अभी '+correct+' सवाल सही';document.getElementById('nextQ').disabled=false;[...document.getElementById('choices').children].forEach(b=>b.disabled=true);}
+function nextQuestion(){if(qIndex<questions.length-1){qIndex++;renderQuestion();}else{document.getElementById('question').textContent='टेस्ट पूरा हुआ! 🌟';document.getElementById('choices').innerHTML='';document.getElementById('feedback').textContent='आपके सही जवाब: '+correct+' / '+questions.length+'. बहुत अच्छा प्रयास!';document.getElementById('nextQ').disabled=true;}}
+function restartQuiz(){qIndex=0;correct=0;document.getElementById('bar').style.width='0%';document.getElementById('scoreText').textContent='अभी 0 सवाल सही';renderQuestion();}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+renderQuestion();
+</script>
+</body></html>
