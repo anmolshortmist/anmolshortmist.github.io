@@ -1,0 +1,38 @@
+/* ANMOL DIGITAL SERVICES — Signature Editorial Theme */
+:root{--ads-ink:#24211e;--ads-paper:#fffaf1;--ads-cream:#f4eadb;--ads-gold:#d6a64b;--ads-orange:#e97842;--ads-green:#426b58;--ads-muted:#71695f;--ads-line:#e8ddce}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ads-paper)!important;color:var(--ads-ink)!important;font-family:Arial,"Noto Sans Devanagari",sans-serif!important;line-height:1.65}
+a{transition:color .2s,background .2s,transform .2s}
+header{background:rgba(36,33,30,.97)!important;color:#fffaf1!important;border-bottom:3px solid var(--ads-gold)!important;box-shadow:0 8px 28px #241d1420}
+header nav{align-items:center}
+header nav a{color:#fff5e7!important;font-weight:700}
+header nav a:hover{color:#f0bd62!important}
+.brand,header strong{color:#fffaf1!important;letter-spacing:.4px}
+.brand span{color:#efb85d!important}
+.hero{background:linear-gradient(120deg,#f1dfc7,#fff8ed 58%,#ead9c2)!important;color:var(--ads-ink)!important;padding:42px 5%!important}
+.hero h1,h1{color:var(--ads-ink)!important;letter-spacing:-.6px}
+.hero p,.sub{color:var(--ads-muted)!important}
+.hero img{width:min(100%,1120px)!important;height:clamp(230px,36vw,430px)!important;object-fit:cover!important;border-radius:24px!important;box-shadow:0 22px 55px #3d2b1d30!important;border:5px solid #fff!important}
+.wrap{max-width:1160px}
+.section{padding:48px 0}
+.section h2,.card h2,.card h3{color:var(--ads-ink)!important}
+.section h2:after{background:linear-gradient(90deg,var(--ads-orange),var(--ads-gold))!important}
+.grid{gap:22px!important}
+.card{background:#fff!important;color:var(--ads-ink)!important;border:1px solid var(--ads-line)!important;border-radius:20px!important;overflow:hidden;box-shadow:0 9px 28px #49331b12!important;transition:transform .25s,box-shadow .25s!important}
+.card:hover{transform:translateY(-7px);box-shadow:0 18px 38px #49331b20!important;border-color:#e4bd78!important}
+.card img{width:100%;height:210px!important;object-fit:cover!important;transition:transform .5s!important}
+.card:hover img{transform:scale(1.035)}
+.card div{padding:20px!important}
+.card p{color:var(--ads-muted)!important;line-height:1.7}
+.card a,.links a{color:var(--ads-green)!important}
+.btn,.actions .btn{background:linear-gradient(115deg,#e97842,#d6a64b)!important;color:#241d17!important;border:0!important;border-radius:999px!important;padding:13px 23px!important;font-weight:800!important;box-shadow:0 8px 20px #b96b342e!important}
+.btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+.btn.alt{background:#fff!important;color:var(--ads-ink)!important;border:1px solid var(--ads-line)!important}
+.notice{background:#fff3d9!important;border-left:5px solid var(--ads-gold)!important;color:#514333!important;border-radius:14px!important}
+.banner{background:linear-gradient(115deg,#3d5f4d,#263b32)!important;color:#fffaf1!important;border-radius:22px!important}
+footer{background:#24211e!important;color:#e9dfd1!important;border-top:3px solid var(--ads-gold)!important;padding:30px 5%!important}
+footer a{color:#f0bd62!important}
+input,select,textarea{border:1px solid #d9cbbb!important;border-radius:12px!important;padding:12px!important;max-width:100%}
+button{cursor:pointer}
+@media(max-width:650px){header{padding:14px 4%!important}header nav{gap:10px!important}.hero{padding:28px 4%!important}.hero img{height:230px!important;border-radius:17px!important}.card img{height:185px!important}.section{padding:34px 0}}
