@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ANMOL WEB SOLUTIONS – Customer Review</title>
+<meta name="claude:search" content="ANMOL WEB SOLUTIONS का customer review page। ग्राहक 1 से 5 स्टार देकर रिव्यू लिखते हैं, फिर उसे कॉपी करते या WhatsApp पर भेजते हैं।">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2fb;--card:#fff;--ink:#14213d;--mute:#5a6580;--line:#cdd5e8;--btn:#1f4bd8;--star:#f5a300;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1628;--card:#18213a;--ink:#eef2ff;--mute:#a7b1cc;--line:#33405f;--btn:#4a72f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1628;--card:#18213a;--ink:#eef2ff;--mute:#a7b1cc;--line:#33405f;--btn:#4a72f0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;padding:24px 16px}
+main{max-width:420px;margin:auto;background:var(--card);border-radius:18px;padding:24px;text-align:center}
+h1{font-size:1.35rem;margin:0}h2{font-size:1rem;font-weight:500;color:var(--mute);margin:4px 0 16px}
+.stars{display:flex;justify-content:center}
+.stars button{background:none;border:0;padding:2px 4px;font-size:2.8rem;line-height:1.2;color:var(--line);cursor:pointer}
+.stars button.on{color:var(--star)}
+#count{font-weight:700;margin:6px 0 16px;min-height:1.5em}
+input,textarea{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.act{width:100%;font:inherit;font-weight:700;border:0;border-radius:10px;padding:13px;margin-bottom:10px;background:var(--btn);color:#fff;cursor:pointer}
+.wa{background:#147a43}
+:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+#msg{min-height:1.5em;margin:0;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>ANMOL WEB SOLUTIONS</h1>
+<h2>आपकी सेवा कैसी लगी?</h2>
+<div class="stars" id="stars" role="group" aria-label="स्टार रेटिंग"></div>
+<p id="count" aria-live="polite">स्टार चुनें</p>
+<input id="name" placeholder="आपका नाम (वैकल्पिक)" aria-label="आपका नाम">
+<textarea id="text" rows="4" placeholder="अपना रिव्यू लिखें" aria-label="आपका रिव्यू"></textarea>
+<button class="act" id="copy" type="button">रिव्यू कॉपी करें</button>
+<button class="act wa" id="wa" type="button">WhatsApp पर भेजें</button>
+<p id="msg" role="status"></p>
+</main>
+<script>
+let rating=0;
+const $=id=>document.getElementById(id);
+for(let i=1;i<=5;i++){
+  const b=document.createElement('button');
+  b.type='button';b.textContent='★';b.setAttribute('aria-label',i+' स्टार');
+  b.onclick=()=>{rating=i;[...$('stars').children].forEach((s,n)=>{s.classList.toggle('on',n<i);s.setAttribute('aria-pressed',n+1===i)});$('count').textContent=i+' / 5 Stars';$('msg').textContent=''};
+  $('stars').appendChild(b);
+}
+function review(){
+  if(!rating){$('msg').textContent='पहले स्टार चुनें।';return null}
+  const n=$('name').value.trim(),t=$('text').value.trim();
+  return 'ANMOL WEB SOLUTIONS – Customer Review\n'+'★'.repeat(rating)+'☆'.repeat(5-rating)+' ('+rating+'/5)'+(t?'\n'+t:'')+(n?'\n– '+n:'');
+}
+$('copy').onclick=async()=>{
+  const r=review();if(!r)return;
+  try{await navigator.clipboard.writeText(r)}
+  catch(e){const a=document.createElement('textarea');a.value=r;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok){$('msg').textContent='कॉपी नहीं हुआ। रिव्यू को दबाकर खुद कॉपी करें।';return}}
+  $('msg').textContent='रिव्यू कॉपी हो गया।';
+};
+$('wa').onclick=()=>{
+  const r=review();if(!r)return;
+  window.open('https://wa.me/917317808285?text='+encodeURIComponent(r),'_blank','noopener');
+};
+</script>
+</body>
+</html>
