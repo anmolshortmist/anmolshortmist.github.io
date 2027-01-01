@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Student Management System | ANMOL WEB SOLUTIONS</title>
+<meta name="description" content="QR आधारित स्टूडेंट रजिस्ट्रेशन और मैनेजमेंट सिस्टम का डेमो।">
+<style>
+:root{--bg:#0b1220;--panel:#142238;--line:#294362;--text:#eef6ff;--muted:#a9bfd8;--blue:#38bdf8;--green:#34d399}*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#08111f,#102642);color:var(--text);font:16px/1.6 system-ui,sans-serif}.top{padding:16px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.top a{color:var(--blue);text-decoration:none}main{max-width:1050px;margin:28px auto;padding:0 16px}h1,h2{line-height:1.2}.muted{color:var(--muted)}.notice{border:1px solid #a8792a;background:#392b16;color:#ffe4ae;border-radius:12px;padding:13px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:#142238;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 28px #0003}.btn{border:0;border-radius:10px;background:linear-gradient(90deg,#0284c7,#635bdb);color:white;font-weight:700;padding:11px 16px;cursor:pointer}.btn.alt{background:#263e59}.btn:focus,input:focus,select:focus{outline:2px solid var(--blue);outline-offset:2px}label{display:block;font-weight:600;margin:12px 0 5px}input,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0b1728;color:white}#qr{background:white;padding:12px;width:max-content;max-width:100%;margin:12px auto;border-radius:12px}#qr img,#qr canvas{max-width:100%}.hidden{display:none}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.status{padding:7px 10px;border-radius:20px;background:#153d37;color:#9cf2d5;font-size:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}small{color:var(--muted)}footer{text-align:center;color:var(--muted);padding:30px}
+</style></head><body>
+<header class="top"><strong>🎓 ANMOL WEB SOLUTIONS</strong><a href="index.html">मुख्य वेबसाइट पर जाएँ</a></header>
+<main>
+<h1>QR Student Management System</h1><p class="muted">छात्र QR स्कैन करके रजिस्ट्रेशन फॉर्म खोलें। संस्थान के लिए रजिस्ट्रेशन और रिकॉर्ड डैशबोर्ड का प्रोटोटाइप।</p>
+<div class="notice"><b>डेमो मोड:</b> अभी यह नमूना सिस्टम है। रिकॉर्ड केवल इसी ब्राउज़र में सेव होते हैं; दूसरे मोबाइल से भरे गए रिकॉर्ड एडमिन तक नहीं पहुँचेंगे। असली स्कूल/कोचिंग में उपयोग से पहले सुरक्षित ऑनलाइन डेटाबेस, एडमिन लॉगिन और अभिभावक की सहमति जोड़ना ज़रूरी है। कृपया डेमो में असली बच्चों की निजी जानकारी न भरें।</div>
+<div class="tabs"><button class="btn" id="showReg">छात्र रजिस्ट्रेशन</button><button class="btn alt" id="showAdmin">एडमिन डैशबोर्ड</button><button class="btn alt" id="showQr">QR कोड</button></div>
+<section id="reg" class="card"><h2>छात्र रजिस्ट्रेशन फॉर्म</h2><form id="studentForm">
+<label for="studentName">छात्र का नाम (डेमो नाम)</label><input id="studentName" maxlength="60" required placeholder="जैसे Demo Student">
+<label for="className">कक्षा / कोर्स</label><input id="className" maxlength="40" required placeholder="जैसे कक्षा 10">
+<label for="roll">रोल नंबर (डेमो)</label><input id="roll" maxlength="20" required placeholder="जैसे DEMO-01">
+<label for="dob">जन्मतिथि (वैकल्पिक)</label><input id="dob" type="date">
+<label><input id="consent" type="checkbox" required style="width:auto"> मैं समझता/समझती हूँ कि यह केवल डेमो है और इसमें असली निजी जानकारी नहीं डालनी है।</label>
+<p><button class="btn" type="submit">डेमो रिकॉर्ड सेव करें</button></p><p id="formMsg" role="status" class="muted"></p></form></section>
+<section id="admin" class="card hidden"><h2>एडमिन डैशबोर्ड</h2><p class="muted">इस ब्राउज़र में सेव हुए डेमो रिकॉर्ड।</p><div class="grid"><div><span class="muted">कुल डेमो छात्र</span><h2 id="total">0</h2></div><div><span class="muted">डेटा स्टोरेज</span><h3>इस डिवाइस तक सीमित</h3></div></div><div class="tablewrap"><table><thead><tr><th>नाम</th><th>कक्षा</th><th>रोल</th><th>जन्मतिथि</th></tr></thead><tbody id="rows"><tr><td colspan="4">अभी कोई डेमो रिकॉर्ड नहीं।</td></tr></tbody></table></div><p><button class="btn alt" id="export">CSV डाउनलोड करें</button> <button class="btn alt" id="clear">डेमो रिकॉर्ड मिटाएँ</button></p></section>
+<section id="qrPanel" class="card hidden"><h2>रजिस्ट्रेशन QR कोड</h2><p class="muted">इस QR कोड को स्कैन करने पर इसी पेज का रजिस्ट्रेशन फॉर्म खुलेगा।</p><div id="qr"></div><p style="text-align:center"><button class="btn" id="downloadQr">QR इमेज डाउनलोड करें</button></p><small id="qrUrl"></small></section>
+</main><footer>© 2027 ANMOL WEB SOLUTIONS · Student System Demo</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), panels=['reg','admin','qrPanel'];
+function show(id){panels.forEach(p=>$(p).classList.toggle('hidden',p!==id));if(id==='admin')render();if(id==='qrPanel')makeQR()}
+$('showReg').onclick=()=>show('reg');$('showAdmin').onclick=()=>show('admin');$('showQr').onclick=()=>show('qrPanel');
+function getData(){try{return JSON.parse(localStorage.getItem('anmol_student_demo')||'[]')}catch(e){return []}}
+function render(){const d=getData();$('total').textContent=d.length;$('rows').innerHTML=d.length?d.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.cls)+'</td><td>'+esc(x.roll)+'</td><td>'+esc(x.dob||'—')+'</td></tr>').join(''):'<tr><td colspan="4">अभी कोई डेमो रिकॉर्ड नहीं।</td></tr>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('studentForm').onsubmit=e=>{e.preventDefault();const d=getData();d.push({name:$('studentName').value.trim(),cls:$('className').value.trim(),roll:$('roll').value.trim(),dob:$('dob').value});localStorage.setItem('anmol_student_demo',JSON.stringify(d));$('formMsg').textContent='डेमो रिकॉर्ड इसी ब्राउज़र में सेव हुआ।';e.target.reset()};
+function makeQR(){const url=location.href.split('#')[0]+'#reg';$('qr').innerHTML='';$('qrUrl').textContent=url;if(window.QRCode)new QRCode($('qr'),{text:url,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});else $('qr').textContent='QR लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें।'}
+$('downloadQr').onclick=()=>{const c=$('qr').querySelector('canvas');const im=$('qr').querySelector('img');const url=c?c.toDataURL('image/png'):im?.src;if(!url)return;const a=document.createElement('a');a.href=url;a.download='student-registration-qr.png';a.click()};
+$('export').onclick=()=>{const d=getData();const csv=['Name,Class,Roll,DOB',...d.map(x=>[x.name,x.cls,x.roll,x.dob].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='demo-students.csv';a.click();URL.revokeObjectURL(a.href)};
+$('clear').onclick=()=>{if(confirm('क्या सभी डेमो रिकॉर्ड मिटाने हैं?')){localStorage.removeItem('anmol_student_demo');render()}};
+if(location.hash==='#reg')show('reg');
+</script></body></html>
